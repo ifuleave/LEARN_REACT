@@ -5,6 +5,7 @@ import Counter from "./Counter";
 export default function Main(){
 
   const [total, setTotal] = useState(0);
+  const [flag, setFlag] = useState(false);
 
   const handleTotal = () => {
     setTotal(total + 1)
@@ -13,6 +14,8 @@ export default function Main(){
   return(
     <main>
       <h2>total : {total} </h2>
+      <h2>flag : {flag.toString()} </h2>
+      <button onClick={() => setFlag(!flag)}> toggle Flag</button>
       <Counter onTotal={handleTotal} />
       <hr />
       <Counter onTotal={handleTotal} />
